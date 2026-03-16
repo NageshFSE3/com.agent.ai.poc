@@ -10,6 +10,11 @@ import org.springframework.web.bind.annotation.RestController;
 @RequiredArgsConstructor
 public class PaymentController {
     private final PaymentService paymentService;
+    /**
+     * Endpoint to process a payment. It accepts an amount as a query parameter and calls the payment service to process the payment.
+     * @param amount the payment amount
+     * @return a confirmation message
+     */
     @GetMapping("/pay")
     public String pay(@RequestParam double amount) {
         paymentService.processPayment(amount);
